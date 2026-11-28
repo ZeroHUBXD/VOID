@@ -798,20 +798,20 @@ local function CreateNexaraCustomUI(ctx)
 
     local Theme = {
         -- Aurora Glass palette: near-black base, violet/cyan aurora accents.
-        Background = Color3.fromRGB(9, 9, 14),
-        Sidebar = Color3.fromRGB(11, 11, 18),
-        Card = Color3.fromRGB(20, 20, 29),
-        CardStroke = Color3.fromRGB(42, 42, 62),
-        FlyoutBg = Color3.fromRGB(15, 15, 23),
+        Background = Color3.fromRGB(13, 13, 20),
+        Sidebar = Color3.fromRGB(10, 10, 16),
+        Card = Color3.fromRGB(26, 26, 38),
+        CardStroke = Color3.fromRGB(60, 60, 86),
+        FlyoutBg = Color3.fromRGB(18, 18, 27),
         FlyoutStroke = Color3.fromRGB(58, 58, 84),
         Accent = Color3.fromRGB(139, 108, 255),
         AccentHover = Color3.fromRGB(166, 141, 255),
         AccentAlt = Color3.fromRGB(56, 214, 232),
         Text = Color3.fromRGB(244, 243, 252),
-        TextDim = Color3.fromRGB(155, 155, 178),
+        TextDim = Color3.fromRGB(168, 168, 194),
         TextMuted = Color3.fromRGB(92, 92, 116),
-        Input = Color3.fromRGB(24, 24, 35),
-        Track = Color3.fromRGB(36, 36, 52),
+        Input = Color3.fromRGB(30, 30, 44),
+        Track = Color3.fromRGB(46, 46, 64),
         Success = Color3.fromRGB(75, 220, 130),
         Font = "Gotham",
         _fontOptions = {
@@ -1077,9 +1077,9 @@ local function CreateNexaraCustomUI(ctx)
     MainStrokeGrad.Parent = MainStroke
     local MainFill = Instance.new("UIGradient")
     MainFill.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(16, 14, 26)),
-        ColorSequenceKeypoint.new(0.45, Color3.fromRGB(10, 10, 16)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 15, 24)),
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(19, 17, 31)),
+        ColorSequenceKeypoint.new(0.45, Color3.fromRGB(12, 12, 19)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 17, 27)),
     })
     MainFill.Rotation = 120
     MainFill.Parent = MainFrame
@@ -5624,8 +5624,8 @@ local function CreateNexaraCustomUI(ctx)
         CardStroke.Parent = Card
         local CardGrad = Instance.new("UIGradient")
         CardGrad.Color = ColorSequence.new({
-            ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 25, 38)),
-            ColorSequenceKeypoint.new(1, Color3.fromRGB(17, 17, 26)),
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(33, 32, 47)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(22, 22, 32)),
         })
         CardGrad.Rotation = 105
         CardGrad.Parent = Card
