@@ -797,19 +797,18 @@ local function CreateNexaraCustomUI(ctx)
     end)
 
     local Theme = {
-        -- Aurora Glass palette: near-black base, violet/cyan aurora accents.
+        -- Aurora Glass palette, applied to existing UI objects only.
         Background = Color3.fromRGB(13, 13, 20),
         Sidebar = Color3.fromRGB(10, 10, 16),
         Card = Color3.fromRGB(26, 26, 38),
         CardStroke = Color3.fromRGB(60, 60, 86),
         FlyoutBg = Color3.fromRGB(18, 18, 27),
-        FlyoutStroke = Color3.fromRGB(58, 58, 84),
+        FlyoutStroke = Color3.fromRGB(78, 76, 108),
         Accent = Color3.fromRGB(139, 108, 255),
         AccentHover = Color3.fromRGB(166, 141, 255),
-        AccentAlt = Color3.fromRGB(56, 214, 232),
         Text = Color3.fromRGB(244, 243, 252),
         TextDim = Color3.fromRGB(168, 168, 194),
-        TextMuted = Color3.fromRGB(92, 92, 116),
+        TextMuted = Color3.fromRGB(104, 104, 130),
         Input = Color3.fromRGB(30, 30, 44),
         Track = Color3.fromRGB(46, 46, 64),
         Success = Color3.fromRGB(75, 220, 130),
@@ -1058,53 +1057,21 @@ local function CreateNexaraCustomUI(ctx)
     MainFrame.Parent = ScreenGui
 
     local MainCorner = Instance.new("UICorner")
-    MainCorner.CornerRadius = UDim.new(0, 18)
+    MainCorner.CornerRadius = UDim.new(0, 14)
     MainCorner.Parent = MainFrame
 
     local MainStroke = Instance.new("UIStroke")
     MainStroke.Color = Theme.CardStroke
-    MainStroke.Thickness = 1.2
-    MainStroke.Transparency = 0.15
+    MainStroke.Thickness = 1.35
+    MainStroke.Transparency = 0.08
     MainStroke.Parent = MainFrame
-    -- Gradient stroke + static gradient fill: zero render-loop cost.
-    local MainStrokeGrad = Instance.new("UIGradient")
-    MainStrokeGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 108, 255)),
-        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(64, 64, 96)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(56, 214, 232)),
+    -- Static gradient adds depth without an animation/render loop.
+    Instance.new("UIGradient", MainFrame).Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(9, 12, 25)),
+        ColorSequenceKeypoint.new(0.55, Theme.Background),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(17, 12, 31)),
     })
-    MainStrokeGrad.Rotation = 35
-    MainStrokeGrad.Parent = MainStroke
-    local MainFill = Instance.new("UIGradient")
-    MainFill.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(19, 17, 31)),
-        ColorSequenceKeypoint.new(0.45, Color3.fromRGB(12, 12, 19)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(14, 17, 27)),
-    })
-    MainFill.Rotation = 120
-    MainFill.Parent = MainFrame
-    -- Aurora glow strip along the top edge (single static frame, no animation).
-    local AuroraStrip = Instance.new("Frame")
-    AuroraStrip.Name = "AuroraStrip"
-    AuroraStrip.Size = UDim2.new(1, -36, 0, 2)
-    AuroraStrip.Position = UDim2.new(0, 18, 0, 0)
-    AuroraStrip.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-    AuroraStrip.BorderSizePixel = 0
-    AuroraStrip.ZIndex = 3
-    AuroraStrip.Parent = MainFrame
-    local AuroraStripGrad = Instance.new("UIGradient")
-    AuroraStripGrad.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 1),
-        NumberSequenceKeypoint.new(0.18, 0.15),
-        NumberSequenceKeypoint.new(0.5, 0.35),
-        NumberSequenceKeypoint.new(0.82, 0.15),
-        NumberSequenceKeypoint.new(1, 1),
-    })
-    AuroraStripGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 108, 255)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(56, 214, 232)),
-    })
-    AuroraStripGrad.Parent = AuroraStrip
+    MainFrame:FindFirstChildOfClass("UIGradient").Rotation = 28
 
     local MainScale = Instance.new("UIScale")
     MainScale.Name = "MainScale"
@@ -1635,13 +1602,11 @@ local function CreateNexaraCustomUI(ctx)
     Sidebar.BackgroundColor3 = Theme.Sidebar
     Sidebar.BorderSizePixel = 0
     Sidebar.Parent = InnerContainer
-    local SidebarGrad = Instance.new("UIGradient")
-    SidebarGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 14, 26)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(9, 9, 15)),
+    Instance.new("UIGradient", Sidebar).Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(11, 14, 31)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(8, 9, 18)),
     })
-    SidebarGrad.Rotation = 90
-    SidebarGrad.Parent = Sidebar
+    Sidebar:FindFirstChildOfClass("UIGradient").Rotation = 90
 
     local SidebarCorner = Instance.new("UICorner")
     SidebarCorner.CornerRadius = UDim.new(0, 10)
@@ -1658,20 +1623,7 @@ local function CreateNexaraCustomUI(ctx)
     SidebarDivider.Size = UDim2.new(0, 1, 1, 0)
     SidebarDivider.Position = UDim2.new(1, -1, 0, 0)
     SidebarDivider.BackgroundColor3 = Theme.Accent
-    SidebarDivider.BackgroundTransparency = 0.72
-    local DividerGrad = Instance.new("UIGradient")
-    DividerGrad.Rotation = 90
-    DividerGrad.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 1),
-        NumberSequenceKeypoint.new(0.35, 0.35),
-        NumberSequenceKeypoint.new(0.7, 0.55),
-        NumberSequenceKeypoint.new(1, 1),
-    })
-    DividerGrad.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 108, 255)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(56, 214, 232)),
-    })
-    DividerGrad.Parent = SidebarDivider
+    SidebarDivider.BackgroundTransparency = 0.58
     SidebarDivider.BorderSizePixel = 0
     SidebarDivider.Parent = Sidebar
 
@@ -1685,7 +1637,6 @@ local function CreateNexaraCustomUI(ctx)
     LogoTitle.Font = Enum.Font.GothamBold
     LogoTitle.TextSize = 15
     LogoTitle.TextColor3 = Theme.Text
-    LogoTitle.Text = "NEXARA"
     LogoTitle.TextXAlignment = Enum.TextXAlignment.Left
     LogoTitle.Size = UDim2.new(1, -50, 1, 0)
     LogoTitle.Position = UDim2.new(0, 20, 0, 0)
@@ -1777,7 +1728,6 @@ local function CreateNexaraCustomUI(ctx)
     local SearchStroke = Instance.new("UIStroke")
     SearchStroke.Color = Theme.CardStroke
     SearchStroke.Thickness = 1
-    SearchStroke.Transparency = 0.35
     SearchStroke.Parent = SearchFrame
 
     local SearchIcon = Instance.new("ImageLabel")
@@ -5296,7 +5246,7 @@ local function CreateNexaraCustomUI(ctx)
         orderIndex = orderIndex + 1
         local TabItem = Instance.new("Frame")
         TabItem.Name = "TabItem_" .. tabTitle
-        TabItem.Size = UDim2.new(1, 0, 0, 40)
+        TabItem.Size = UDim2.new(1, 0, 0, 42)
         TabItem.BackgroundTransparency = 1
         TabItem.LayoutOrder = orderIndex
         TabItem.ClipsDescendants = true
@@ -5304,7 +5254,7 @@ local function CreateNexaraCustomUI(ctx)
 
         local MainBtn = Instance.new("TextButton")
         MainBtn.Name = "MainBtn"
-        MainBtn.Size = UDim2.new(1, 0, 0, 40)
+        MainBtn.Size = UDim2.new(1, 0, 0, 42)
         MainBtn.BackgroundColor3 = Theme.Sidebar
         MainBtn.BackgroundTransparency = 1
         MainBtn.Text = ""
@@ -5318,7 +5268,7 @@ local function CreateNexaraCustomUI(ctx)
         local ActiveIndicator = Instance.new("Frame")
         ActiveIndicator.Name = "ActiveIndicator"
         ActiveIndicator.Size = UDim2.new(0, 3, 0, 20)
-        ActiveIndicator.Position = UDim2.new(0, 3, 0.5, -10)
+        ActiveIndicator.Position = UDim2.new(0, 2, 0.5, -11)
         ActiveIndicator.BackgroundColor3 = Theme.Accent
         ActiveIndicator.BorderSizePixel = 0
         ActiveIndicator.Visible = false
@@ -5326,29 +5276,6 @@ local function CreateNexaraCustomUI(ctx)
         local IndCorner = Instance.new("UICorner")
         IndCorner.CornerRadius = UDim.new(1, 0)
         IndCorner.Parent = ActiveIndicator
-        -- Pill highlight that fades in behind the active tab.
-        local TabPill = Instance.new("Frame")
-        TabPill.Name = "TabPill"
-        TabPill.Size = UDim2.new(1, -8, 1, -6)
-        TabPill.Position = UDim2.new(0, 4, 0, 3)
-        TabPill.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-        TabPill.BackgroundTransparency = 1
-        TabPill.BorderSizePixel = 0
-        TabPill.ZIndex = 0
-        TabPill.Parent = MainBtn
-        local TabPillCorner = Instance.new("UICorner")
-        TabPillCorner.CornerRadius = UDim.new(0, 10)
-        TabPillCorner.Parent = TabPill
-        local TabPillGrad = Instance.new("UIGradient")
-        TabPillGrad.Color = ColorSequence.new({
-            ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 108, 255)),
-            ColorSequenceKeypoint.new(1, Color3.fromRGB(56, 214, 232)),
-        })
-        TabPillGrad.Rotation = 15
-        TabPillGrad.Parent = TabPill
-        MainBtn:SetAttribute("NexaraTabPill", true)
-        _G.__NexaraTabPills = _G.__NexaraTabPills or {}
-        table.insert(_G.__NexaraTabPills, TabPill)
 
         local IconImg = Instance.new("ImageLabel")
         IconImg.Name = "TabIcon"
@@ -5462,8 +5389,6 @@ local function CreateNexaraCustomUI(ctx)
                         item.Title.TextColor3 = Theme.TextDim
                         item.Icon.ImageColor3 = Theme.TextDim
                         item.Btn.BackgroundTransparency = 1
-                        local opill = item.Btn:FindFirstChild("TabPill")
-                        if opill then opill.BackgroundTransparency = 1 end
                         if otherTitle ~= tabTitle then
                             item.ToggleAccordion(false)
                         end
@@ -5471,9 +5396,8 @@ local function CreateNexaraCustomUI(ctx)
                     ActiveIndicator.Visible = true
                     TitleLabel.TextColor3 = Theme.Text
                     IconImg.ImageColor3 = Theme.Accent
-                    MainBtn.BackgroundTransparency = 1
-                    local pill = MainBtn:FindFirstChild("TabPill")
-                    if pill then pill.BackgroundTransparency = 0.86 end
+                    MainBtn.BackgroundTransparency = 0.85
+                    MainBtn.BackgroundColor3 = Theme.Input
 
                     for _, b in pairs(subButtons) do
                         b.TextColor3 = Theme.TextDim
@@ -5560,9 +5484,8 @@ local function CreateNexaraCustomUI(ctx)
             ActiveIndicator.Visible = true
             TitleLabel.TextColor3 = Theme.Text
             IconImg.ImageColor3 = Theme.Accent
-            MainBtn.BackgroundTransparency = 1
-            local pill = MainBtn:FindFirstChild("TabPill")
-            if pill then pill.BackgroundTransparency = 0.86 end
+            MainBtn.BackgroundTransparency = 0.85
+            MainBtn.BackgroundColor3 = Theme.Input
 
             if subtabs and #subtabs > 0 then
                 ToggleAccordion(true)
@@ -5620,15 +5543,7 @@ local function CreateNexaraCustomUI(ctx)
         local CardStroke = Instance.new("UIStroke")
         CardStroke.Color = Theme.CardStroke
         CardStroke.Thickness = 1
-        CardStroke.Transparency = 0.15
         CardStroke.Parent = Card
-        local CardGrad = Instance.new("UIGradient")
-        CardGrad.Color = ColorSequence.new({
-            ColorSequenceKeypoint.new(0, Color3.fromRGB(33, 32, 47)),
-            ColorSequenceKeypoint.new(1, Color3.fromRGB(22, 22, 32)),
-        })
-        CardGrad.Rotation = 105
-        CardGrad.Parent = Card
 
         local CardList = Instance.new("UIListLayout")
         CardList.SortOrder = Enum.SortOrder.LayoutOrder
@@ -5645,7 +5560,7 @@ local function CreateNexaraCustomUI(ctx)
         local Header = Instance.new("TextLabel")
         Header.Text = cardTitle
         Header.Font = Enum.Font.GothamBold
-        Header.TextSize = 12
+        Header.TextSize = 13
         Header.TextColor3 = Color3.fromRGB(178, 168, 220)
         Header.TextXAlignment = Enum.TextXAlignment.Left
         Header.Size = UDim2.new(1, 0, 0, 22)
@@ -5661,7 +5576,7 @@ local function CreateNexaraCustomUI(ctx)
         task.defer(updateCardSize)
 
         Card.MouseEnter:Connect(function()
-            TweenService:Create(CardStroke, TweenInfo.new(0.2), { Color = Color3.fromRGB(139, 108, 255), Transparency = 0.45 }):Play()
+            TweenService:Create(CardStroke, TweenInfo.new(0.2), { Color = Theme.Accent, Transparency = 0.45 }):Play()
         end)
         Card.MouseLeave:Connect(function()
             TweenService:Create(CardStroke, TweenInfo.new(0.2), { Color = Theme.CardStroke, Transparency = 0.15 }):Play()
@@ -5721,8 +5636,7 @@ local function CreateNexaraCustomUI(ctx)
             local CheckMark = Instance.new("ImageLabel")
             CheckMark.Name = "CheckMark"
             CheckMark.Size = UDim2.fromOffset(13, 13)
-            CheckMark.Size = UDim2.fromOffset(12, 12)
-            CheckMark.Position = UDim2.new(0.5, -6, 0.5, -6)
+            CheckMark.Position = UDim2.new(0.5, -6.5, 0.5, -6.5)
             CheckMark.BackgroundTransparency = 1
             CheckMark.Image = "rbxassetid://10709790644"
             CheckMark.ImageColor3 = Color3.fromRGB(255, 255, 255)
@@ -5901,8 +5815,7 @@ local function CreateNexaraCustomUI(ctx)
             local CheckMark = Instance.new("ImageLabel")
             CheckMark.Name = "CheckMark"
             CheckMark.Size = UDim2.fromOffset(13, 13)
-            CheckMark.Size = UDim2.fromOffset(12, 12)
-            CheckMark.Position = UDim2.new(0.5, -6, 0.5, -6)
+            CheckMark.Position = UDim2.new(0.5, -6.5, 0.5, -6.5)
             CheckMark.BackgroundTransparency = 1
             CheckMark.Image = "rbxassetid://10709790644"
             CheckMark.ImageColor3 = Color3.fromRGB(255, 255, 255)
@@ -6073,8 +5986,7 @@ local function CreateNexaraCustomUI(ctx)
             local CheckMark = Instance.new("ImageLabel")
             CheckMark.Name = "CheckMark"
             CheckMark.Size = UDim2.fromOffset(13, 13)
-            CheckMark.Size = UDim2.fromOffset(12, 12)
-            CheckMark.Position = UDim2.new(0.5, -6, 0.5, -6)
+            CheckMark.Position = UDim2.new(0.5, -6.5, 0.5, -6.5)
             CheckMark.BackgroundTransparency = 1
             CheckMark.Image = "rbxassetid://10709790644"
             CheckMark.ImageColor3 = Color3.fromRGB(255, 255, 255)
@@ -6252,8 +6164,7 @@ local function CreateNexaraCustomUI(ctx)
             local CheckMark = Instance.new("ImageLabel")
             CheckMark.Name = "CheckMark"
             CheckMark.Size = UDim2.fromOffset(13, 13)
-            CheckMark.Size = UDim2.fromOffset(12, 12)
-            CheckMark.Position = UDim2.new(0.5, -6, 0.5, -6)
+            CheckMark.Position = UDim2.new(0.5, -6.5, 0.5, -6.5)
             CheckMark.BackgroundTransparency = 1
             CheckMark.Image = "rbxassetid://10709790644"
             CheckMark.ImageColor3 = Color3.fromRGB(255, 255, 255)
@@ -6522,7 +6433,7 @@ local function CreateNexaraCustomUI(ctx)
             local SliderTrack = Instance.new("Frame")
             SliderTrack.Name = "SliderTrack"
             SliderTrack.Size = UDim2.new(1, 0, 0, 6)
-            SliderTrack.Position = UDim2.new(0, 0, 0, 25)
+            SliderTrack.Position = UDim2.new(0, 0, 0, 26)
             SliderTrack.BackgroundColor3 = Theme.Track
             SliderTrack.BorderSizePixel = 0
             SliderTrack.Parent = Row
@@ -6539,12 +6450,6 @@ local function CreateNexaraCustomUI(ctx)
             SliderFill.BackgroundColor3 = Theme.Accent
             SliderFill.BorderSizePixel = 0
             SliderFill.Parent = SliderTrack
-            local SliderFillGrad = Instance.new("UIGradient")
-            SliderFillGrad.Color = ColorSequence.new({
-                ColorSequenceKeypoint.new(0, Color3.fromRGB(139, 108, 255)),
-                ColorSequenceKeypoint.new(1, Color3.fromRGB(56, 214, 232)),
-            })
-            SliderFillGrad.Parent = SliderFill
             Theme.RegisterAccent(RowStroke, "Color")
             Theme.RegisterAccent(SliderFill, "BackgroundColor3")
 
@@ -6564,11 +6469,6 @@ local function CreateNexaraCustomUI(ctx)
             local KnobCorner = Instance.new("UICorner")
             KnobCorner.CornerRadius = UDim.new(1, 0)
             KnobCorner.Parent = SliderKnob
-            local KnobGlow = Instance.new("UIStroke")
-            KnobGlow.Color = Color3.fromRGB(139, 108, 255)
-            KnobGlow.Thickness = 1.5
-            KnobGlow.Transparency = 0.45
-            KnobGlow.Parent = SliderKnob
 
             local isHovering = false
             Row.MouseEnter:Connect(function()
